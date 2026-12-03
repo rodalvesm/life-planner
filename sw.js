@@ -1,4 +1,4 @@
-const CACHE = 'life-planner-public-6.1';
+const CACHE = 'life-planner-public-7';
 const FILES = ['./','./index.html','./style.css','./app.mjs','./ui.mjs','./core.mjs','./goals.mjs','./planning.mjs','./security.mjs','./storage.mjs','./manifest.json','./icon.png','./icon512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
