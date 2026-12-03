@@ -1,1 +1,27 @@
-const CACHE='life-planner-public-6';const FILES=['./','./index.html','./style.css','./app.mjs','./ui.mjs','./core.mjs','./goals.mjs','./planning.mjs','./security.mjs','./storage.mjs','./manifest.json','./icon.png','./icon512.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('life-planner-')&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===self.location.origin)e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
+const CACHE = 'life-planner-public-6.1';
+const FILES = ['./','./index.html','./style.css','./app.mjs','./ui.mjs','./core.mjs','./goals.mjs','./planning.mjs','./security.mjs','./storage.mjs','./manifest.json','./icon.png','./icon512.png'];
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(FILES.map(path => new Request(new URL(path,self.registration.scope), {cache:'reload'})));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    await Promise.all((await caches.keys()).filter(key => key.startsWith('life-planner-') && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    if (event.request.mode === 'navigate') {
+      try { const response = await fetch(event.request, {cache:'no-cache'}); if(response.ok) return response; } catch (_) {}
+      return (await cache.match(new URL('./index.html',self.registration.scope))) || Response.error();
+    }
+    return (await cache.match(event.request)) || fetch(event.request);
+  })());
+});
