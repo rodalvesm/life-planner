@@ -1,5 +1,5 @@
-const CACHE = 'life-planner-public-8';
-const FILES = ['./','./index.html','./style.css','./app.mjs','./ui.mjs','./core.mjs','./goals.mjs','./planning.mjs','./security.mjs','./storage.mjs','./manifest.json','./icon.png','./icon512.png'];
+const CACHE = 'life-planner-public-9';
+const FILES = ['./','./index.html','./style.css','./app.mjs','./ui.mjs','./refinement.mjs','./core.mjs','./goals.mjs','./planning.mjs','./security.mjs','./storage.mjs','./manifest.json','./icon.png','./icon512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
