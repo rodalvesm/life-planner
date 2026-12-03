@@ -1,0 +1,3 @@
+export async function database(){return new Promise((resolve,reject)=>{const r=indexedDB.open('life-planner-secure',1);r.onupgradeneeded=()=>r.result.createObjectStore('vault');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+export function read(db){return new Promise((resolve,reject)=>{const r=db.transaction('vault').objectStore('vault').get('main');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+export function write(db,v){return new Promise((resolve,reject)=>{const t=db.transaction('vault','readwrite');t.objectStore('vault').put(v,'main');t.oncomplete=()=>resolve();t.onabort=t.onerror=()=>reject(t.error)})}
